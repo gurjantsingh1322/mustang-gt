@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contact - Mustang GT</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">Mustang <span>GT</span></div>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+  </header>
+
+  <main class="page-content">
+    <h1>Contact Us</h1>
+    <div class="contact-grid">
+      <div class="contact-left">
+        <form class="contact-form">
+          <label>Name<input type="text" name="name" required></label>
+          <label>Email<input type="email" name="email" required></label>
+          <label>Phone<input type="tel" name="phone"></label>
+          <label>Service Interested<select name="service">
+            <option>General Service</option>
+            <option>Performance Tuning</option>
+            <option>Customization</option>
+            <option>Parts & Accessories</option>
+          </select></label>
+          <label>Preferred Date<input type="date" name="date"></label>
+          <label>Message<textarea name="message"></textarea></label>
+          <button type="submit" class="btn">Send Request</button>
+        </form>
+
+        <section class="newsletter">
+          <h3>Newsletter</h3>
+          <p>Get the latest Mustang news and promotions.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Your email" required>
+            <button class="btn">Subscribe</button>
+          </form>
+        </section>
+      </div>
+
+      <aside class="contact-right">
+        <div class="contact-info">
+          <h3>Contact Info</h3>
+          <p><strong>Phone:</strong> +91 98765 43210</p>
+          <p><strong>Email:</strong> hello@mustang-gt.example</p>
+          <p><strong>Address:</strong> 123 Performance Ave, Auto City</p>
+        </div>
+
+        <div class="hours">
+          <h3>Opening Hours</h3>
+          <ul>
+            <li>Mon - Fri: 9:00 AM - 7:00 PM</li>
+            <li>Saturday: 10:00 AM - 5:00 PM</li>
+            <li>Sunday: Closed</li>
+          </ul>
+        </div>
+
+        <div class="faq">
+          <h3>FAQ</h3>
+          <details>
+            <summary>Do you offer warranty on parts?</summary>
+            <p>Yes — OEM parts come with manufacturer warranty; aftermarket parts have varying warranties.</p>
+          </details>
+          <details>
+            <summary>How long does a typical service take?</summary>
+            <p>Routine service typically takes 1-2 hours; performance jobs vary based on scope.</p>
+          </details>
+        </div>
+
+        <div class="map-placeholder">
+          <h3>Our Location</h3>
+          <div class="map-box">Map placeholder (add an embedded map or screenshot here)</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-about">
+        <div class="logo">Mustang <span>GT</span></div>
+        <p class="muted">Performance builds, events, and community for Mustang enthusiasts. We tune, maintain, and celebrate Mustang heritage.</p>
+        <div class="social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="YouTube">YT</a>
+          <a href="#" aria-label="Facebook">FB</a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p class="muted"><strong>Phone:</strong> +91 98765 43210</p>
+        <p class="muted"><strong>Email:</strong> hello@mustang-gt.example</p>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Newsletter</h4>
+        <p class="muted">Get the latest builds, events, and promotions. No spam.</p>
+        <form class="newsletter-footer" onsubmit="event.preventDefault();alert('Thanks! (demo)')">
+          <input type="email" placeholder="Your email" required>
+          <button class="btn">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; Mustang GT — Built with passion.</div>
+  </footer>
+  <script src="js/theme-toggle.js"></script>
+</body>
+</html>
