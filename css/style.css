@@ -50,6 +50,7 @@ body{
 .logo span{color:var(--accent)}
 .header-right{display:flex;align-items:center;gap:12px}
 .main-nav{display:flex;align-items:center}
+.mobile-nav-toggle{display:none;background:transparent;border:none;color:var(--muted);font-size:22px;padding:8px;border-radius:8px}
 .theme-toggle{margin-left:16px;border:none;background:transparent;color:var(--muted);cursor:pointer;padding:8px;border-radius:8px;display:inline-flex;align-items:center;gap:8px}
 .theme-toggle:focus{outline:2px solid rgba(0,0,0,0.12);outline-offset:2px}
 .theme-toggle .icon{width:18px;height:18px;display:inline-block}
@@ -218,7 +219,7 @@ body{
 
 /* wheel overlay positioning on the large car image */
 .large-image-inner{position:relative}
-.wheel{position:absolute;width:260px;height:260px;transform:translate(-50%,-50%);pointer-events:auto}
+.wheel{position:absolute;width:clamp(140px,20vw,260px);height:clamp(140px,20vw,260px);transform:translate(-50%,-50%);pointer-events:auto}
 .wheel .wheel-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.9s linear}
 .large-image-inner:hover .wheel-img{animation:spin 1s linear infinite}
 .wheel.spinning .wheel-img{animation:spin 1s linear infinite}
@@ -258,11 +259,14 @@ body{
 
 /* Smoke effect: rising, blurred colored smoke while spinning */
 .wheel .smoke{
-  position:absolute;left:50%;top:50%;transform:translate(-50%, -50%);pointer-events:none;opacity:0;filter:blur(8px);mix-blend-mode:screen;transition:opacity 180ms ease;
+  position:absolute;left:50%;top:48%;transform:translate(-50%, -35%);pointer-events:none;opacity:0;filter:blur(8px);mix-blend-mode:screen;transition:opacity 180ms ease;
+  /* size relative to wheel so smoke scales down on mobile */
+  width:110%;
+  height:50%;
 }
-.wheel.tire-blue .smoke{width:220px;height:120px;background:radial-gradient(ellipse at 50% 30%, rgba(50,150,255,0.28), rgba(50,150,255,0.12) 40%, transparent 70%)}
-.wheel.tire-green .smoke{width:220px;height:120px;background:radial-gradient(ellipse at 50% 30%, rgba(50,230,150,0.28), rgba(50,230,150,0.12) 40%, transparent 70%)}
-.wheel.tire-red .smoke{width:220px;height:120px;background:radial-gradient(ellipse at 50% 30%, rgba(255,80,90,0.28), rgba(255,80,90,0.12) 40%, transparent 70%)}
+.wheel.tire-blue .smoke{background:radial-gradient(ellipse at 50% 30%, rgba(50,150,255,0.28), rgba(50,150,255,0.12) 40%, transparent 70%)}
+.wheel.tire-green .smoke{background:radial-gradient(ellipse at 50% 30%, rgba(50,230,150,0.28), rgba(50,230,150,0.12) 40%, transparent 70%)}
+.wheel.tire-red .smoke{background:radial-gradient(ellipse at 50% 30%, rgba(255,80,90,0.28), rgba(255,80,90,0.12) 40%, transparent 70%)}
 
 @keyframes smokeRise {
   0% { transform:translate(-50%, -20%) scale(0.85); opacity:0.0; }
@@ -272,38 +276,112 @@ body{
 
 /* When spinning and color class is present, show the smoke and animate it */
 .wheel.spinning.tire-blue .smoke,
-.wheel.spinning.tire-green .smoke{
+.wheel.spinning.tire-green .smoke,
+.wheel.spinning.tire-red .smoke{
   opacity:1;animation:smokeRise 1200ms linear infinite;
 }
 
-/* approximate positions for the image used in the project - tweak if your image differs */
-.wheel-left{left:25%;top:80%}
-.wheel-right{left:80%;top:80%}
+/* approximate positions for the image used in the project - tuned for better alignment */
+.wheel-left{left:23%;top:74%}
+.wheel-right{left:77%;top:74%}
 
 @media (max-width:900px){
-  .wheel{width:200px;height:200px}
+  .wheel{width:clamp(120px,22vw,200px);height:clamp(120px,22vw,200px)}
   .wheel-left{left:20%;top:72%}
-  .wheel-right{left:80%;top:72%}
+  .wheel-right{left:78%;top:72%}
+}
+
+/* Fix wheel size at ~800px viewport to avoid odd scaling (tweak value as needed) */
+@media (min-width:760px) and (max-width:840px){
+  .wheel{width:180px;height:180px}
+  .wheel .smoke{width:160%;height:70%;top:46%;transform:translate(-50%,-30%);}
+}
+
+@media (max-width:700px){
+  .wheel{width:clamp(100px,24vw,180px);height:clamp(100px,24vw,180px)}
+  .wheel-left{left:19%;top:73%}
+  .wheel-right{left:81%;top:73%}
+  /* make smoke slightly larger relative to smaller wheels for visibility */
+  .wheel .smoke{width:130%;height:60%;top:46%;transform:translate(-50%,-30%);filter:blur(10px)}
 }
 
 @media (max-width:480px){
-  .wheel{width:140px;height:140px}
-  .wheel-left{left:18%;top:74%}
-  .wheel-right{left:82%;top:74%}
+  .wheel{width:clamp(80px,30vw,140px);height:clamp(80px,30vw,140px)}
+  .wheel-left{left:17%;top:74%}
+  .wheel-right{left:83%;top:74%}
+  .wheel .smoke{width:140%;height:70%;top:44%;transform:translate(-50%,-28%);filter:blur(10px)}
 }
 
 @media (max-width:900px){
   .large-showcase-page .large-car-img{height:320px}
 }
 
+@media (max-width:700px){
+  .large-showcase-section .large-car-img{height:320px}
+}
+
+@media (max-width:480px){
+  .large-showcase-section .large-car-img{height:260px}
+}
+
+/* Additional responsive tweaks */
+@media (max-width:900px){
+  .site-header{flex-direction:column;align-items:flex-start;padding:12px 18px}
+  .mobile-nav-toggle{display:block}
+  .main-nav{margin-top:10px;flex-wrap:wrap;gap:8px}
+  .hero{padding:36px 18px}
+  .hero-text h1{font-size:40px}
+  .hero-text p{font-size:15px}
+}
+
+/* Mobile nav closed state: hide links, show when .open */
+@media (max-width:700px){
+  .main-nav{display:none;width:100%}
+  .main-nav.open{display:block;background:transparent;padding:8px 0}
+  .main-nav a{display:block;padding:10px 12px;border-radius:8px}
+}
+
+@media (max-width:700px){
+  .features{flex-direction:column;padding:18px}
+  .showcase-grid{grid-template-columns:1fr}
+  .engines-list{grid-template-columns:1fr}
+  .engines-list .engine-card{padding:12px}
+  .engines-list .engine-card img{width:100%;height:140px;object-fit:cover;border-radius:8px;display:block;margin-bottom:8px}
+  .hero-text h1{font-size:32px}
+  .hero{padding:24px 12px}
+  .btn{display:block;width:100%;text-align:center;padding:12px}
+}
+
+@media (max-width:480px){
+  .logo{font-size:16px}
+  .hero-text h1{font-size:26px}
+  .hero-text p{font-size:14px}
+  .site-header{padding:10px 12px}
+  .site-footer .footer-inner{grid-template-columns:1fr}
+  .wheel{width:140px;height:140px}
+  .wheel-left{left:18%;top:74%}
+  .wheel-right{left:82%;top:74%}
+  .engines-list .engine-card img{height:100px}
+}
+
 /* Responsive */
 @media (max-width:900px){
   .hero-inner{grid-template-columns:1fr}
   .slides img{height:220px}
+  .wheel{width:70px;height:70px}
 }
 @media (max-width:480px){
   .logo{font-size:16px}
   .hero-text h1{font-size:32px}
+}
+
+/* Extra-small phones: make wheels and smoke smaller and reduce image height */
+@media (max-width:450px){
+  .wheel{width:70px;height:70px}
+  .wheel-left{left:25%;top:76%}
+  .wheel-right{left:80%;top:76%}
+  .wheel .smoke{width:150%;height:50%;top:44%;transform:translate(-50%,-28%);filter:blur(10px)}
+  .large-showcase-section .large-car-img{height:220px}
 }
 
 /* Footer styles */
