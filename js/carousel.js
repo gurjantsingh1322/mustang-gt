@@ -2,70 +2,112 @@
 (function(){
   const slides = document.querySelector('.slides');
   if(!slides) return;
-  const imgs = slides.querySelectorAll('img');
+  const imgs = Array.from(slides.querySelectorAll('img'));
   const dotsWrap = document.querySelector('.carousel-dots');
+  const carousel = document.querySelector('.hero-carousel');
   let idx = 0;
   const total = imgs.length;
 
-  if(!dotsWrap) return;
+  if(!dotsWrap || !carousel) return;
 
-  // create dots
-  for(let i=0;i<total;i++){
+  // Respect reduced motion preference: disable autoplay if user prefers reduced motion
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // create dots (tabs) with accessibility
+  imgs.forEach((img, i) => {
     const btn = document.createElement('button');
     btn.type = 'button';
+    btn.className = 'carousel-dot';
     btn.setAttribute('aria-label', `Show slide ${i+1}`);
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', 'false');
     btn.addEventListener('click', ()=>{
       idx = i;
       go();
       resetTimer();
+      img.focus();
     });
     dotsWrap.appendChild(btn);
+  });
+  const dots = Array.from(dotsWrap.querySelectorAll('button'));
+
+  // create arrows
+  const prev = document.querySelector('.carousel-prev');
+  const next = document.querySelector('.carousel-next');
+
+  if(prev){
+    prev.addEventListener('click', ()=>{ idx = (idx-1+total)%total; go(); resetTimer(); prev.blur(); });
   }
-  const dots = dotsWrap.querySelectorAll('button');
+  if(next){
+    next.addEventListener('click', ()=>{ idx = (idx+1)%total; go(); resetTimer(); next.blur(); });
+  }
+
+  // caption element
+  const captionEl = document.querySelector('.carousel-caption');
 
   function updateDots(){
-    dots.forEach((d,i)=> d.classList.toggle('active', i===idx));
+    dots.forEach((d,i)=>{
+      const active = i===idx;
+      d.classList.toggle('active', active);
+      d.setAttribute('aria-selected', active ? 'true' : 'false');
+      d.setAttribute('tabindex', active ? '0' : '-1');
+    });
+  }
+
+  function updateCaption(){
+    if(!captionEl) return;
+    const caption = imgs[idx].dataset.caption || imgs[idx].alt || '';
+    captionEl.textContent = caption;
+    // hide from AT when empty
+    captionEl.setAttribute('aria-hidden', caption ? 'false' : 'true');
   }
 
   function go(){
     slides.style.transform = `translateX(-${idx*100}%)`;
     updateDots();
+    updateCaption();
+    // announce slide to screen readers
+    carousel.setAttribute('aria-roledescription', `Slide ${idx+1} of ${total}`);
   }
 
-  let timer = setInterval(()=>{
-    idx = (idx+1)%total;
-    go();
-  }, 1000);
+  // autoplay control: default ON, can disable by adding data-autoplay="false" to .hero-carousel
+  const autoplayAttr = carousel.dataset.autoplay;
+  const autoplay = autoplayAttr !== 'false'; // default true
 
-  function resetTimer(){
+  // sensible default interval (1s by default, longer when user prefers reduced motion)
+  const INTERVAL = prefersReduced ? 8000 : 1000;
+
+  let timer = null;
+  function startTimer(){
+    if(!autoplay) return;
     clearInterval(timer);
     timer = setInterval(()=>{
       idx = (idx+1)%total;
       go();
-    }, 1000);
+    }, INTERVAL);
+  }
+
+  function resetTimer(){
+    clearInterval(timer);
+    startTimer();
   }
 
   // pause on hover / focus for better UX
-  const carousel = document.querySelector('.hero-carousel');
-  if(carousel){
-    carousel.addEventListener('mouseenter', ()=> clearInterval(timer));
-    carousel.addEventListener('mouseleave', ()=> resetTimer());
-    carousel.addEventListener('focusin', ()=> clearInterval(timer));
-    carousel.addEventListener('focusout', ()=> resetTimer());
-  }
+  carousel.addEventListener('mouseenter', ()=> clearInterval(timer));
+  carousel.addEventListener('mouseleave', ()=> resetTimer());
+  carousel.addEventListener('focusin', ()=> clearInterval(timer));
+  carousel.addEventListener('focusout', ()=> resetTimer());
 
-  // keyboard navigation
-  document.addEventListener('keydown', (e)=>{
+  // keyboard navigation (left/right while carousel has focus)
+  carousel.addEventListener('keydown', (e)=>{
     if(e.key === 'ArrowLeft'){
-      idx = (idx-1+total)%total;
-      go(); resetTimer();
+      idx = (idx-1+total)%total; go(); resetTimer();
     } else if(e.key === 'ArrowRight'){
-      idx = (idx+1)%total;
-      go(); resetTimer();
+      idx = (idx+1)%total; go(); resetTimer();
     }
   });
 
-  // simple touch swipe support
+  // touch swipe support
   let touchStartX = 0;
   slides.addEventListener('touchstart', (e)=>{ touchStartX = e.touches[0].clientX; clearInterval(timer); });
   slides.addEventListener('touchend', (e)=>{
@@ -78,6 +120,10 @@
     resetTimer();
   });
 
+  // lazy loading: add loading="lazy" if supported
+  imgs.forEach(img => img.loading = 'lazy');
+
   // initial
   go();
+  startTimer();
 })();

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Mustang Mach-E - Details</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
   <header class="site-header">
@@ -30,7 +31,7 @@
         <h2 id="mach-e-overview">Overview</h2>
         <p>The Mustang Mach-E marks Ford's bold transition into electrification while keeping the spirit of Mustang alive. Offered in multiple trims and drivetrains (RWD/AWD), the Mach-E delivers rapid acceleration, high-tech features, and a practical EV driving experience for families and enthusiasts alike.</p>
         <figure style="margin-top:12px">
-          <img src="img/HD-wallpaper-ford ev.jpg" alt="Mustang Mach-E front and side profile" loading="lazy" style="width:100%;border-radius:10px;object-fit:cover;display:block;">
+          <img src="img/mustang ev.jpg" alt="Mustang Mach-E front and side profile" loading="lazy" style="width:100%;border-radius:10px;object-fit:cover;display:block;">
           <figcaption class="muted" style="margin-top:8px">The Mach‑E blends Mustang styling cues with a modern electric SUV silhouette.</figcaption>
         </figure>
       </section>
@@ -98,9 +99,9 @@
       <section aria-labelledby="mach-e-gallery" style="margin-top:18px;">
         <h2 id="mach-e-gallery">Gallery</h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px">
-          <img src="img/HD-wallpaper-ford ev.jpg" alt="Mach-E front" loading="lazy" style="width:100%;border-radius:8px;object-fit:cover;display:block">
-          <img src="img/Matte Black Mustang.jpg" alt="Mach-E side" loading="lazy" style="width:100%;border-radius:8px;object-fit:cover;display:block">
-          <img src="img/Mustang Classic 2.png" alt="Mach-E interior" loading="lazy" style="width:100%;border-radius:8px;object-fit:cover;display:block">
+          <img class="gallery-img" src="img/mustang ev 1.jpg" alt="Mach-E front" loading="lazy">
+          <img class="gallery-img" src="img/mustang ev 2.jpg" alt="Mach-E side" loading="lazy">
+          <img class="gallery-img" src="img/mustang ev 3.jpg" alt="Mach-E interior" loading="lazy">
         </div>
       </section>
 
@@ -125,23 +126,41 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-about">
-        <div class="logo">Mustang <span>GT</span></div>
+        <div class="logo">
+          <!-- Footer logo image: place your logo at img/logo-footer.png -->
+          <img src="logoimg/logo1.jpg" alt="Mustang GT logo" class="footer-logo-img">
+          <!-- Keep text for accessibility and small-screen fallback -->
+          <div class="logo-text">Mustang <span>GT</span></div>
+        </div>
         <p class="muted">Performance builds, events, and community for Mustang enthusiasts. We tune, maintain, and celebrate Mustang heritage.</p>
+        <div class="social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="YouTube">YT</a>
+          <a href="#" aria-label="Facebook">FB</a>
+        </div>
       </div>
+
       <div class="footer-links">
         <h4>Quick Links</h4>
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="services.html">Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
         </ul>
       </div>
+
       <div class="footer-contact">
         <h4>Contact</h4>
+        <p class="muted"><strong>Phone:</strong> +91 98765 43210</p>
         <p class="muted"><strong>Email:</strong> hello@mustang-gt.example</p>
+        <p class="muted"><strong>Address:</strong> 123 Performance Ave, Auto City</p>
       </div>
+
       <div class="footer-newsletter">
         <h4>Newsletter</h4>
+        <p class="muted">Get the latest builds, events, and promotions. No spam.</p>
         <form class="newsletter-footer" onsubmit="event.preventDefault();alert('Thanks! (demo)')">
           <input type="email" placeholder="Your email" required>
           <button class="btn">Subscribe</button>

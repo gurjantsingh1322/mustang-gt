@@ -3,8 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Blog - Mustang GT</title>
+  <title>Mustang GT Blog | News, Reviews, Upgrades, India</title>
+  <meta name="description" content="Read the Mustang GT blog for news, reviews, upgrades, and tips. Mustang GT, Shelby, and sports car news for India. Get answers to top Mustang questions.">
+  <meta name="keywords" content="Mustang GT blog, Mustang GT news, Mustang GT reviews, Mustang GT upgrades, Mustang GT India, Shelby GT500 blog, Mustang GTD blog, sports car blog India, Mustang GT FAQ, Mustang GT People also ask, Mustang GT price in India, Mustang GT top speed, Mustang GT mileage, Mustang GT photo, Mustang GT image download, Mustang GT images hd, Mustang GT images for sale, Mustang GT top model price in India, Mustang Shelby GT500 price, Mustang 1969 price in India, Mustang gt500 price in india second hand, Mustang gt500 price in india on road, Mustang Snake Logo Car price in India, Old Mustang price in India, Mustang cobra price in India, Old mustang gt price in india, Mustang gt price in india on road, Mustang GT top model price in India, Mustang Shelby GT500 price in India, Mustang 1969 price in India, Mustang cobra price in India, Mustang Snake Logo Car price in India, Mustang GT mileage">
+  <meta property="og:title" content="Mustang GT Blog | News, Reviews, Upgrades, India">
+  <meta property="og:description" content="Read the Mustang GT blog for news, reviews, upgrades, and tips. Mustang GT, Shelby, and sports car news for India. Get answers to top Mustang questions.">
+  <meta property="og:image" content="img/logo-footer.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yourdomain.com/blog.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mustang GT Blog | News, Reviews, Upgrades, India">
+  <meta name="twitter:description" content="Read the Mustang GT blog for news, reviews, upgrades, and tips. Mustang GT, Shelby, and sports car news for India. Get answers to top Mustang questions.">
+  <meta name="twitter:image" content="img/logo-footer.png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- FAQ Structured Data for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "What is the latest Mustang GT news?", "acceptedAnswer": {"@type": "Answer", "text": "Find the latest Mustang GT news, reviews, and upgrades on our blog."}},
+      {"@type": "Question", "name": "What are the best Mustang GT upgrades?", "acceptedAnswer": {"@type": "Answer", "text": "Top upgrades include performance exhausts, ECU tuning, suspension, and brake kits for Mustang GT and Shelby."}},
+      {"@type": "Question", "name": "How do I maintain my Mustang GT?", "acceptedAnswer": {"@type": "Answer", "text": "Regular maintenance, fluid checks, and professional service keep your Mustang GT running strong."}},
+      {"@type": "Question", "name": "Is the Mustang GT available in India?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, Mustang GT and Shelby models are available in India via import and select dealers."}}
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -51,10 +77,15 @@
     </article>
   </main>
 
-  <footer class="site-footer">
+    <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-about">
-        <div class="logo">Mustang <span>GT</span></div>
+        <div class="logo">
+          <!-- Footer logo image: place your logo at img/logo-footer.png -->
+          <img src="logoimg/logo1.jpg" alt="Mustang GT logo" class="footer-logo-img">
+          <!-- Keep text for accessibility and small-screen fallback -->
+          <div class="logo-text">Mustang <span>GT</span></div>
+        </div>
         <p class="muted">Performance builds, events, and community for Mustang enthusiasts. We tune, maintain, and celebrate Mustang heritage.</p>
         <div class="social">
           <a href="#" aria-label="Instagram">IG</a>
@@ -69,8 +100,8 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="services.html">Services</a></li>
-          <li><a href="blog.html">Blog</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
         </ul>
       </div>
 
@@ -78,12 +109,13 @@
         <h4>Contact</h4>
         <p class="muted"><strong>Phone:</strong> +91 98765 43210</p>
         <p class="muted"><strong>Email:</strong> hello@mustang-gt.example</p>
+        <p class="muted"><strong>Address:</strong> 123 Performance Ave, Auto City</p>
       </div>
 
       <div class="footer-newsletter">
         <h4>Newsletter</h4>
         <p class="muted">Get the latest builds, events, and promotions. No spam.</p>
-        <form class="newsletter-footer" onsubmit="event.preventDefault();alert('Thanks! (demo)')">
+        <form class="newsletter-footer" onsubmit="event.preventDefault();alert('\''Thanks! (demo)'\'')">
           <input type="email" placeholder="Your email" required>
           <button class="btn">Subscribe</button>
         </form>
