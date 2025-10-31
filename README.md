@@ -19,3 +19,4 @@ How to run:
 Notes:
 - Add your own car images into the `assets/images/` folder and update the filenames in `js/carousel.js` if needed.
 - This is a static site — no server required.
+# mustang-gt
